@@ -1235,26 +1235,48 @@
     <!-- # FAX Mode. 0 - T.38 (Auto Detect), 1 - Pass Through -->
     <!-- # Number: 0, 1 -->
     <!-- # Mandatory -->
-{if isset($grandstream_fax_mode)}
-    <P228>1</P228>
-{else}
+    {if isset($grandstream_fax_mode_1)}
+    <P228>{$grandstream_fax_mode_1}</P228>
+    {elseif isset($grandstream_fax_mode)}
+    <P228>{$grandstream_fax_mode}</P228>
+    {else}
     <P228>0</P228>
-{/if}
+    {/if}
 
     <!-- # Re-INVITE After Fax Tone Detected. 0 - Disabled, 1 - Enabled. -->
     <!-- # Number: 0, 1 -->
     <!-- # Mandatory -->
-    <P4416>0</P4416>
+    <!-- # Fax lines: send T.38 re-INVITE when a fax tone is detected (default on). -->
+    {if isset($grandstream_fax_reinvite_1)}
+    <P4416>{$grandstream_fax_reinvite_1}</P4416>
+    {elseif isset($grandstream_fax_reinvite)}
+    <P4416>{$grandstream_fax_reinvite}</P4416>
+    {else}
+    <P4416>1</P4416>
+    {/if}
 
     <!-- # Jitter buffer type.  0 - Fixed, 1 - Adaptive -->
     <!-- # Number: 0, 1 -->
     <!-- # Mandatory -->
-    <P133>1</P133>
+    <!-- # Fax lines: fixed jitter buffer so G.711 fax pass-through is not resized mid-call. -->
+    {if isset($grandstream_jitter_buffer_type_1)}
+    <P133>{$grandstream_jitter_buffer_type_1}</P133>
+    {elseif isset($grandstream_jitter_buffer_type)}
+    <P133>{$grandstream_jitter_buffer_type}</P133>
+    {else}
+    <P133>0</P133>
+    {/if}
 
     <!-- # Jitter buffer length. 0 - Low, 1 - Medium, 2 - High -->
     <!-- # Number: 0, 1, 2 -->
     <!-- # Mandatory -->
-    <P132>1</P132>
+    {if isset($grandstream_jitter_buffer_length_1)}
+    <P132>{$grandstream_jitter_buffer_length_1}</P132>
+    {elseif isset($grandstream_jitter_buffer_length)}
+    <P132>{$grandstream_jitter_buffer_length}</P132>
+    {else}
+    <P132>2</P132>
+    {/if}
 
     <!-- # SRTP Mode -->
     <!-- # 0=Disabled -->
@@ -2154,22 +2176,48 @@
     <!-- # FAX Mode. 0 - T.38 (Auto Detect), 1 - Pass Through -->
     <!-- # Number: 0, 1 -->
     <!-- # Mandatory -->
+    {if isset($grandstream_fax_mode_2)}
+    <P710>{$grandstream_fax_mode_2}</P710>
+    {elseif isset($grandstream_fax_mode)}
+    <P710>{$grandstream_fax_mode}</P710>
+    {else}
     <P710>0</P710>
+    {/if}
 
     <!-- # Re-INVITE After Fax Tone Detected. 0 - Disabled, 1 - Enabled. -->
     <!-- # Number: 0, 1 -->
     <!-- # Mandatory -->
-    <P4417>0</P4417>
+    <!-- # Fax lines: send T.38 re-INVITE when a fax tone is detected (default on). -->
+    {if isset($grandstream_fax_reinvite_2)}
+    <P4417>{$grandstream_fax_reinvite_2}</P4417>
+    {elseif isset($grandstream_fax_reinvite)}
+    <P4417>{$grandstream_fax_reinvite}</P4417>
+    {else}
+    <P4417>1</P4417>
+    {/if}
 
     <!-- # Jitter buffer type.  0 - Fixed, 1 - Adaptive -->
     <!-- # Number: 0, 1 -->
     <!-- # Mandatory -->
-    <P831>1</P831>
+    <!-- # Fax lines: fixed jitter buffer so G.711 fax pass-through is not resized mid-call. -->
+    {if isset($grandstream_jitter_buffer_type_2)}
+    <P831>{$grandstream_jitter_buffer_type_2}</P831>
+    {elseif isset($grandstream_jitter_buffer_type)}
+    <P831>{$grandstream_jitter_buffer_type}</P831>
+    {else}
+    <P831>0</P831>
+    {/if}
 
     <!-- # Jitter buffer length. 0 - Low, 1 - Medium, 2 - High -->
     <!-- # Number: 0, 1, 2 -->
     <!-- # Mandatory -->
-    <P832>1</P832>
+    {if isset($grandstream_jitter_buffer_length_2)}
+    <P832>{$grandstream_jitter_buffer_length_2}</P832>
+    {elseif isset($grandstream_jitter_buffer_length)}
+    <P832>{$grandstream_jitter_buffer_length}</P832>
+    {else}
+    <P832>2</P832>
+    {/if}
 
     <!-- # SRTP Mode -->
     <!-- # 0=Disabled -->
